@@ -27,7 +27,7 @@ def make(i):
     return _f
 venv = AsyncVectorEnv([make(i) for i in range(A.num_envs)])
 osp, asp = venv.single_observation_space, venv.single_action_space
-net = Net(input_dim(osp), int(asp.n.shape[0])); opt = torch.optim.Adam(net.parameters(), lr=3e-4)
+net = Net(input_dim(osp), int(asp.n)); opt = torch.optim.Adam(net.parameters(), lr=3e-4)
 os.makedirs(A.ckpt_dir, exist_ok=True)
 def batch(obs):
     n = len(next(iter(obs.values())))

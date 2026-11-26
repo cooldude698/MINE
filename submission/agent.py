@@ -4,7 +4,7 @@ DROP = {"rgb", "depth"}
 def leaf_dim(sp):
     if isinstance(sp, spaces.Dict): return sum(leaf_dim(s) for s in sp.spaces.values())
     if isinstance(sp, spaces.MultiDiscrete): return int(np.sum(sp.nvec))
-    if isinstance(sp, spaces.MultiBinary): return int(len(sp.n))
+    if isinstance(sp, spaces.MultiBinary): return int(sp.n)
     if isinstance(sp, spaces.Discrete): return sp.n
     return int(np.prod(sp.shape))
 def encode_leaf(sp, v):
@@ -40,7 +40,7 @@ class DoomAgent:
     def __init__(self, observation_space, action_space, device):
         self.dev = torch.device("cpu"); self.obs_space = observation_space
         in_dim = sum(leaf_dim(sp) for k, sp in observation_space.spaces.items() if k not in DROP)
-        n_act = int(action_space.n.shape[0])
+        n_act = int(action_space.n)
         self.net = Net(in_dim, n_act).to(self.dev)
         w = os.path.join(os.path.dirname(__file__), "weights", "policy.pt")
         if os.path.exists(w): self.net.load_state_dict(torch.load(w, map_location=self.dev))

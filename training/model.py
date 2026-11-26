@@ -4,7 +4,7 @@ DROP = {"rgb", "depth"}
 def leaf_dim(sp):
     if isinstance(sp, spaces.Dict): return sum(leaf_dim(s) for s in sp.spaces.values())
     if isinstance(sp, spaces.MultiDiscrete): return int(np.sum(sp.nvec))
-    if isinstance(sp, spaces.MultiBinary): return int(len(sp.n))
+    if isinstance(sp, spaces.MultiBinary): return int(sp.n)
     if isinstance(sp, spaces.Discrete): return sp.n
     return int(np.prod(sp.shape))
 def input_dim(obs_space): return sum(leaf_dim(sp) for k, sp in obs_space.spaces.items() if k not in DROP)
